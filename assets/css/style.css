@@ -138,7 +138,7 @@ p { margin: 0 0 1em; }
 .hero .lead { margin-bottom: 30px; }
 .hero__badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; }
-.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1.6s infinite; }
+.pill .dot { display: none; }
 @keyframes blink { 50% { opacity: 0.35; } }
 
 .page-hero { padding: 170px 0 70px; position: relative; overflow: hidden; }

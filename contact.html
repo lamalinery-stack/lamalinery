@@ -19,27 +19,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css?v=70402fb7" />
-  <style>
-    .contact-list { gap: 18px; }
-    .contact-list li { align-items: center; }
-    .contact-list__text { font-weight: 600; font-size: 1.05rem; color: var(--text); text-decoration: none; }
-    a.contact-list__text:hover, a.contact-list__text:focus-visible { color: var(--magenta); text-decoration: underline; text-underline-offset: 3px; }
-    .socials { margin-bottom: 30px; }
-    .socials__title { font-family: var(--display); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 14px; color: var(--text); }
-    .socials__grid { display: grid; gap: 12px; }
-    .social-card { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-    .social-card:hover, .social-card:focus-visible { border-color: var(--magenta); transform: translateY(-2px); }
-    .social-card__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--grad); color: #fff; flex: none; }
-    .social-card__icon svg { width: 26px; height: 26px; }
-    .social-card__text { display: flex; flex-direction: column; line-height: 1.3; }
-    .social-card__text strong { font-size: 1.1rem; }
-    .social-card__text span { color: var(--muted); font-size: 0.95rem; }
-    .social-card__arrow { width: 20px; height: 20px; margin-left: auto; color: var(--muted); }
-    .social-card:hover .social-card__arrow { color: var(--magenta); }
-    .socials__group { margin: 0 0 10px; color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    .socials__group--bb { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--magenta); }
-    .socials__group--bb span { color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; margin-left: 6px; }
-    .social-card--bb .social-card__icon { background: #0b0b0d; color: var(--magenta); border: 1.5px solid var(--magenta); }
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card { padding: clamp(22px, 3vw, 34px); }
+  .contact-card:hover { transform: none; border-color: var(--line); }
+  .contact-card__title { font-size: 1.15rem; margin: 0 0 4px; }
+  #contact-form { gap: 16px; }
+  #contact-form .row { gap: 16px; }
+  #contact-form .field { gap: 6px; }
+  #contact-form .field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+  #contact-form .field input, #contact-form .field select, #contact-form .field textarea { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px; }
+  #contact-form .field textarea { min-height: 130px; }
+  #contact-form .btn { width: 100%; justify-content: center; margin-top: 4px; }
+  .contact-side { display: grid; gap: 24px; }
+  .socials__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .socials__group { margin: 18px 0 10px; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .socials__group span { font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .socials__group--bb { color: var(--magenta); }
+  .social-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.02); color: var(--text); text-decoration: none; min-width: 0; transition: border-color 0.2s, background 0.2s; }
+  .social-card:hover, .social-card:focus-visible { border-color: var(--magenta); background: rgba(217, 70, 239, 0.06); }
+  .social-card__icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--grad); color: #fff; flex: none; }
+  .social-card__icon svg { width: 20px; height: 20px; }
+  .social-card--bb .social-card__icon { background: transparent; color: var(--magenta); border: 1.5px solid var(--magenta); }
+  .social-card__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .social-card__text strong { font-size: 0.95rem; }
+  .social-card__text span { color: var(--muted); font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .social-card__arrow { display: none; }
+  @media (max-width: 380px) { .socials__grid { grid-template-columns: 1fr; } }
+  .contact-list { gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .contact-list li { align-items: center; }
+  .contact-list .card__icon { width: 38px; height: 38px; border-radius: 11px; }
+  .contact-list .card__icon svg { width: 18px; height: 18px; }
+  .contact-list__text { font-weight: 600; font-size: 0.98rem; color: var(--text); text-decoration: none; }
+  a.contact-list__text:hover, a.contact-list__text:focus-visible { color: var(--magenta); text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -62,8 +75,9 @@
 <main id="contenu" data-page="contact" data-version="0">
 <section class="page-hero"><div class="wrap"><h1 class="reveal">Viens, on en <span class="grad-text">discute</span></h1><p class="lead reveal">Fais partie des artistes de demain</p><a class="pill reveal" href="#application" style="margin-top:24px;text-decoration:none;color:#fff;font-weight:800;font-size:1rem;padding:12px 22px;border:0;background:linear-gradient(90deg,#d946ef,#ef4444);box-shadow:0 10px 34px -8px rgba(217,70,239,.75)">L&#39;appli LA MALINERY arrive bientôt, jette un œil <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div></section>
 
-<section class="section section--alt"><div class="wrap split" style="align-items:start">
-    <form class="card form reveal" id="contact-form" novalidate>
+<section class="section section--alt"><div class="wrap contact-grid">
+    <form class="card form contact-card reveal" id="contact-form" novalidate>
+      <h2 class="contact-card__title">Écris-nous</h2>
       <div class="row">
         <div class="field"><label for="name">Prénom / Nom</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80" /></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
@@ -78,13 +92,13 @@
       <button class="btn btn--primary" type="submit">Envoyer</button>
       <p class="muted" style="font-size:0.85rem;margin:0">Tes informations servent uniquement à te répondre. Voir la <a href="/confidentialite.html">politique de confidentialité</a></p>
     </form>
-    <div>
-      <div class="socials reveal"><p class="socials__title">Suis-nous sur nos réseaux</p><p class="socials__group">La Malinery</p><div class="socials__grid"><a class="social-card" href="https://www.instagram.com/lamalinery/" target="_blank" rel="noopener" aria-label="Instagram : @lamalinery"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span class="social-card__text"><strong>Instagram</strong><span>@lamalinery</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="social-card" href="https://www.tiktok.com/@lamalinery" target="_blank" rel="noopener" aria-label="TikTok : @lamalinery"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.6 2.6 2.6 4.6 5 5"/></svg></span><span class="social-card__text"><strong>TikTok</strong><span>@lamalinery</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><p class="socials__group socials__group--bb">Les BB du RAP <span>notre soirée open mic</span></p><div class="socials__grid"><a class="social-card social-card--bb" href="https://www.instagram.com/lesbbdurap/" target="_blank" rel="noopener" aria-label="Instagram des BB du RAP : @lesbbdurap"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span class="social-card__text"><strong>Instagram</strong><span>@lesbbdurap</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="social-card social-card--bb" href="https://www.tiktok.com/@lesbbdurap" target="_blank" rel="noopener" aria-label="TikTok des BB du RAP : @lesbbdurap"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.6 2.6 2.6 4.6 5 5"/></svg></span><span class="social-card__text"><strong>TikTok</strong><span>@lesbbdurap</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+    <aside class="card contact-card contact-side reveal">
+      <div class="socials"><h2 class="contact-card__title">Suis-nous</h2><p class="socials__group">La Malinery</p><div class="socials__grid"><a class="social-card" href="https://www.instagram.com/lamalinery/" target="_blank" rel="noopener" aria-label="Instagram : @lamalinery"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span class="social-card__text"><strong>Instagram</strong><span>@lamalinery</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="social-card" href="https://www.tiktok.com/@lamalinery" target="_blank" rel="noopener" aria-label="TikTok : @lamalinery"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.6 2.6 2.6 4.6 5 5"/></svg></span><span class="social-card__text"><strong>TikTok</strong><span>@lamalinery</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><p class="socials__group socials__group--bb">Les BB du RAP <span>notre soirée open mic</span></p><div class="socials__grid"><a class="social-card social-card--bb" href="https://www.instagram.com/lesbbdurap/" target="_blank" rel="noopener" aria-label="Instagram des BB du RAP : @lesbbdurap"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span class="social-card__text"><strong>Instagram</strong><span>@lesbbdurap</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="social-card social-card--bb" href="https://www.tiktok.com/@lesbbdurap" target="_blank" rel="noopener" aria-label="TikTok des BB du RAP : @lesbbdurap"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.6 2.6 2.6 4.6 5 5"/></svg></span><span class="social-card__text"><strong>TikTok</strong><span>@lesbbdurap</span></span><svg class="social-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
       <ul class="contact-list">
-        <li class="reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><a class="contact-list__text" href="mailto:lamalinery@gmail.com" aria-label="E-mail : lamalinery@gmail.com">lamalinery@gmail.com</a></li>
-        <li class="reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="contact-list__text">La Rochelle, France</span></li>
+        <li><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><a class="contact-list__text" href="mailto:lamalinery@gmail.com" aria-label="E-mail : lamalinery@gmail.com">lamalinery@gmail.com</a></li>
+        <li><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="contact-list__text">La Rochelle, France</span></li>
       </ul>
-    </div>
+    </aside>
   </div></section>
 
 <section class="section" id="application"><div class="wrap"><div class="section-head reveal"><span class="kicker">Bientôt sur ton téléphone</span><h2>L&#39;application LA MALINERY <span class="grad-text">arrive bientôt</span></h2><p class="lead">Tout le réseau LA MALINERY dans une seule app, sur iPhone, Android et le web. Pour les artistes de tous les styles, les créatifs et les lieux</p></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Trouve les bons pros</h3><p class="muted">Une prod, un feat, un clipper, un ingé son, un photographe, un graphiste, un lieu ou un cypher : tout se trouve et se réserve dans l&#39;app</p></div><div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div><h3>Nos services en un clic</h3><p class="muted">Community management, shooting, coaching, bio, stratégie de sortie : tu réserves et tu paies directement en ligne</p></div><div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div><h3>On pilote pour toi</h3><p class="muted">Tes réseaux et ta promo gérés par Pauline et Naïma, et toi tu suis les contenus, les plannings et les rapports depuis l&#39;app</p></div><div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg></div><h3>Grandis avec la communauté</h3><p class="muted">Trouve ton univers, affine ta DA et développe ton projet avec des ressources gratuites et du coaching</p></div></div><div class="btn-row reveal" style="margin-top:28px"><span class="pill"><span class="dot"></span>Gratuit pour commencer, des formules pour aller plus loin</span><a class="btn btn--ghost" href="/contact.html?sujet=question#contact-form">Être prévenu·e de la sortie</a></div></div></section>

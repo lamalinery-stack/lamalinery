@@ -567,3 +567,308 @@ a.card--lien { display: block; color: inherit; text-decoration: none; cursor: po
 /* En-tête des pages : titre et phrase rapprochés, comme sur Contact */
 .page-hero h1 { margin-bottom: 14px; }
 .page-hero .lead:last-child { margin-bottom: 0; }
+
+/* ═══ Design de la super-app (décembre 2026) ═══════════════════════════════════════════════
+   Mêmes règles que l'application : noir et trois gris, aucun contour (une surface se détache
+   par son fond), titres blancs sans dégradé, magenta réservé au bouton principal, angles de
+   14 à 18 px au lieu des pilules, pas de halo ni de flou.
+   Une seule échelle de texte et un seul rythme d'espacement (multiples de 8 px) pour tout le site. */
+
+/* ─── 1. Couleurs, tailles, espacements ─── */
+:root {
+  --bg: #0a0a0c;
+  --bg-2: #0e1014;
+  --card: #121419;
+  --card-2: #181c23;
+  --relief: #1f242d;
+  --line: #1a1e26;
+  --text: #f4f4f6;     /* titres, mots importants, prix */
+  --soft: #c5cbd5;     /* texte courant */
+  --muted: #8f98a8;    /* précisions, légendes, méta */
+  --green: #22c55e;
+  --radius: 18px;
+  --radius-sm: 14px;
+
+  /* Échelle de texte : 6 tailles seulement */
+  --fs-h1: clamp(2rem, 4.4vw, 3.4rem);
+  --fs-h2: clamp(1.4rem, 2.5vw, 1.9rem);
+  --fs-h3: 1.05rem;
+  --fs-lead: clamp(1.02rem, 1.3vw, 1.125rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* Rythme vertical */
+  --sp-section: clamp(48px, 6vw, 80px);
+  --sp-head: 28px;
+  --sp-gap: 16px;
+  --sp-card: 24px;
+}
+
+/* ─── 2. Texte ─── */
+body { font-size: var(--fs-body); line-height: 1.65; color: var(--soft); }
+::selection { background: rgba(244, 244, 246, 0.25); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+h1, h2, h3, h4 { color: var(--text); letter-spacing: -0.015em; }
+h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.08; margin: 0 0 16px; }
+h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.15; margin: 0 0 12px; }
+h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; margin: 0 0 8px; letter-spacing: 0; }
+h4 { font-size: var(--fs-body); }
+p { margin: 0 0 14px; }
+b, strong { color: var(--text); font-weight: 600; }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--soft); max-width: 60ch; margin-bottom: 14px; }
+.muted { color: var(--muted); }
+.grad-text, .accent { background: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; }
+.kicker, .article__rubrique, .offer__flag {
+  display: block; margin: 0 0 8px; font-family: var(--sans); font-size: 0.8125rem; font-weight: 600;
+  letter-spacing: 0.02em; text-transform: none; color: var(--muted);
+}
+/* Paragraphes posés directement sous une grille (conditions, notes) : texte secondaire */
+.wrap > p:not(.lead) { font-size: 0.9375rem; color: var(--muted); max-width: 72ch; }
+.footnote, .compare__note, .compare__what, .fb__hint { color: var(--muted); }
+
+/* ─── 3. Mise en page ─── */
+.section { padding: var(--sp-section) 0; }
+.section--alt { background: var(--bg-2); border: 0; }
+.section-head { max-width: 720px; margin-bottom: var(--sp-head); }
+.section-head > :last-child { margin-bottom: 0; }
+.section-head h2 + .lead { margin-top: 0; }
+.grid, .duo, .artists, .network { gap: var(--sp-gap); }
+.split { gap: clamp(28px, 5vw, 56px); }
+.btn-row { gap: 10px; margin-top: 4px; }
+.grid + .btn-row, .grid + p + .btn-row, .events + .btn-row { margin-top: var(--sp-head); }
+
+/* Haut de page */
+.hero { min-height: min(100svh, 720px); padding: 120px 0 56px; }
+.hero h1 { max-width: 13ch; }
+.hero .lead { max-width: 48ch; margin-bottom: 24px; }
+.page-hero { padding: 128px 0 40px; }
+.page-hero h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); max-width: 22ch; margin-bottom: 12px; }
+.page-hero .lead { margin-bottom: 0; }
+.page-hero + .section { padding-top: clamp(32px, 4vw, 48px); }
+.page-hero::before, .hero__logo::before { display: none; }
+.hero__logo img { box-shadow: none; }
+@media (min-width: 961px) { .hero h1 { font-size: var(--fs-h1); max-width: 12ch; } .hero .lead { max-width: 44ch; } }
+@media (max-width: 960px) { .hero { min-height: 0; padding: 112px 0 44px; } }
+
+/* ─── 4. Boutons ─── */
+.btn { border-radius: 12px; border: 0; padding: 0 20px; min-height: 46px; font-size: 0.9375rem; font-weight: 600; transition: filter 0.2s, background 0.2s, transform 0.15s; }
+.btn:hover { transform: none; }
+.btn:active { transform: scale(0.97); }
+.btn--primary, .btn--primary:hover { background: var(--magenta); color: var(--bg); box-shadow: none; }
+.btn--primary:hover { filter: brightness(1.1); }
+.btn--ghost { background: var(--card-2); color: var(--text); border: 0; }
+.btn--ghost:hover { background: var(--relief); }
+.btn--light { background: var(--text); color: var(--bg); }
+.btn--light:hover { box-shadow: none; filter: brightness(0.95); }
+.btn svg { width: 18px; height: 18px; }
+
+/* ─── 5. En-tête et navigation ─── */
+.header { border: 0; }
+.header.is-scrolled, .header.is-open { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 0 var(--line); }
+.header__inner { height: 68px; }
+.brand { font-size: 1rem; }
+.brand img { width: 36px; height: 36px; box-shadow: none; }
+.nav a { border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.nav a:hover { color: var(--text); background: var(--card-2); }
+.nav a[aria-current="page"] { color: var(--text); background: var(--card-2); }
+.nav .btn { color: var(--bg); min-height: 40px; padding: 0 16px; font-weight: 600; margin-left: 8px; }
+@media (max-width: 960px) {
+  .nav { inset: 68px 0 auto; background: var(--bg); border: 0; box-shadow: 0 1px 0 var(--line); }
+  .nav a { font-size: 1rem; padding: 12px 14px; }
+}
+
+/* ─── 6. Cartes : surface pleine, aucun contour, mêmes marges intérieures partout ─── */
+.card, .step, .stat, .event, .perk, .member, .article, .faq details, .compare__bars, .quote, .pricebar, .photo, .video-frame, .thumbs img, body .ticket, body .social-card {
+  border: 0; box-shadow: none; background: var(--card);
+}
+.card, .step, .stat, .article, .pricebar { border-radius: var(--radius); padding: var(--sp-card); }
+.event, .member, .perk { border-radius: var(--radius); }
+.card:hover, .member:hover, .event:hover { transform: none; background: var(--card-2); }
+.card h3 { margin-bottom: 6px; }
+.card p { font-size: 0.9375rem; }
+.card .muted, .card p.muted { color: var(--soft); }
+.card__sub { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 600; color: var(--text); }
+.card__icon, .contact-list .card__icon { width: 40px; height: 40px; margin-bottom: 16px; border-radius: 12px; background: var(--card-2); color: var(--text); }
+.card__icon svg { width: 20px; height: 20px; }
+.card--link .more { padding-top: 14px; font-size: 0.9375rem; font-weight: 600; color: var(--text); }
+.card--link .more::after { content: " →"; }
+.card .num, .member__tags, .artist__meta, .article summary, .fb__status { color: var(--text); }
+.step::before { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--muted); font-size: 1.25rem; margin-bottom: 12px; }
+.checklist { gap: 8px; margin-bottom: 18px; font-size: 0.9375rem; }
+.checklist li::before { width: 18px; height: 18px; margin-top: 3px; background-color: rgba(34, 197, 94, 0.15); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); background-size: 11px; }
+.stat strong { font-size: clamp(1.5rem, 2.8vw, 2rem); }
+.stat span { font-size: var(--fs-small); }
+.marquee { border: 0; background: var(--bg-2); }
+.marquee span::after { color: var(--muted); }
+
+/* ─── 7. Personnes, photos, fiches artistes ─── */
+.avatar, .avatar--alt, .member__avatar, .artist__blank { background: var(--relief); color: var(--text); }
+.avatar { width: 56px; height: 56px; border-radius: 16px; font-size: 1.3rem; }
+.avatar--alt { background: var(--card-2); }
+.person { gap: 14px; }
+.person h3 { margin-bottom: 2px; }
+.person p { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.photo, .artist__media { border-radius: var(--radius); }
+.artist__body h2 { margin-bottom: 4px; }
+.artist__meta { margin-bottom: 14px; font-size: 0.9375rem; font-weight: 600; }
+.artist__tags { font-size: var(--fs-small); }
+.member__body b { font-size: 0.9375rem; }
+
+/* ─── 8. Événements ─── */
+.events { gap: 12px; }
+.event { padding: 16px 20px; gap: 18px; grid-template-columns: 76px 1fr auto; }
+.event h3 { font-size: var(--fs-h3); margin-bottom: 4px; }
+.event__meta { font-size: var(--fs-small); color: var(--muted); }
+.event__date { padding: 10px 4px; background: var(--card-2); border: 0; border-radius: var(--radius-sm); }
+.event__date b { font-size: 1.5rem; }
+.event__date small, .event__price small { color: var(--muted); letter-spacing: 0.04em; font-size: 0.75rem; }
+.event__price { font-size: 1.05rem; color: var(--text); }
+.event--skeleton { height: 92px; }
+@media (max-width: 640px) { .event { grid-template-columns: 64px 1fr; gap: 14px; } }
+
+/* ─── 9. Services & tarifs ─── */
+.offer__flag { min-height: 1.3em; margin-bottom: 10px; }
+.offer--featured .offer__flag { color: var(--magenta); }
+.offer__head { align-items: baseline; margin-bottom: 16px; }
+.offer__head h3 { font-size: 1.15rem; margin: 0; }
+.offer__price { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.offer__price small { margin: 4px 0 0; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.offer--featured { box-shadow: none; background: var(--card-2); }
+.tier-list { margin: auto 0 0; padding-top: 4px; gap: 0; font-size: var(--fs-small); }
+.tier-list li { padding: 10px 0; border-bottom: 0; border-top: 1px solid var(--line); }
+.tier-list b { font-family: var(--sans); font-weight: 500; color: var(--soft); }
+.tier-list span { color: var(--text); font-weight: 600; white-space: nowrap; }
+.menu { margin-top: 10px; }
+.menu li { padding: 12px 0; gap: 16px; border-top: 1px solid var(--line); }
+.menu b { font-size: 0.9375rem; font-weight: 600; }
+.menu span { margin-top: 2px; font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.menu em { font-size: 0.9375rem; font-weight: 600; line-height: 1.5; color: var(--text); }
+.offer__tags { margin: 4px 0 14px; }
+.tag, .soon, .member__badge { border: 0; border-radius: 8px; background: var(--card-2); color: var(--text); font-size: 0.75rem; }
+.soon, .member__badge { background: rgba(251, 191, 36, 0.12); color: var(--amber); }
+.price-table { font-size: var(--fs-small); }
+.price-table td { color: var(--soft); }
+.price-table thead th { font-size: 0.8125rem; }
+.compare::before { display: none; }
+.compare__pct { background: var(--card-2); color: var(--text); box-shadow: none; text-transform: none; letter-spacing: 0; }
+.compare__price { font-size: 2rem; margin: 18px 0 14px; }
+.compare__bar { background: var(--text); box-shadow: none; }
+.compare__track { background: var(--relief); }
+.compare__save { border: 0; border-radius: 10px; background: rgba(34, 197, 94, 0.12); color: var(--green); }
+.compare__save b { color: var(--text); }
+.perks { margin-top: 20px; gap: 12px; }
+.perk { padding: 14px 16px; }
+.perk svg { color: var(--text); width: 22px; height: 22px; }
+.pricebar { border: 0; }
+.pricebar__points span::before { color: var(--green); }
+
+/* ─── 10. FAQ ─── */
+.faq { gap: 8px; }
+.faq details { padding: 0 20px; border-radius: var(--radius-sm); }
+.faq details[open] { background: var(--card-2); }
+.faq summary { padding: 16px 0; font-size: 0.9375rem; font-weight: 600; color: var(--text); }
+.faq summary::after { color: var(--muted); font-weight: 400; }
+.faq details p { padding-bottom: 16px; font-size: 0.9375rem; color: var(--soft); }
+
+/* ─── 11. Bandeaux d'appel à l'action ─── */
+.cta { background: var(--card); border: 0; border-radius: 22px; padding: clamp(28px, 4.5vw, 48px); }
+.cta h2 { max-width: 24ch; }
+.cta .lead { margin-bottom: 22px; }
+.cta--band { background: var(--card-2); }
+.cta--band .lead { color: var(--soft); }
+
+/* ─── 12. Formulaires ─── */
+.form, .form .row { gap: 14px; }
+.field { gap: 6px; }
+.field label { font-size: var(--fs-small); font-weight: 600; color: var(--text); }
+.field input, .field select, .field textarea, body #contact-form .field input, body #contact-form .field select, body #contact-form .field textarea, .fb__name, .fb__msg {
+  background: var(--card-2); border: 0; border-radius: 12px; padding: 12px 14px; font-size: 1rem; color: var(--text); transition: background 0.2s;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 0.7; }
+.field input:focus, .field select:focus, .field textarea:focus, .fb__name:focus, .fb__msg:focus { background: var(--relief); box-shadow: none; outline: none; }
+.field option { background: var(--card-2); }
+.form-status.is-ok { background: rgba(34, 197, 94, 0.12); border: 0; color: var(--green); }
+.form-status.is-error { background: rgba(239, 68, 68, 0.12); border: 0; color: var(--red); }
+.contact-list { gap: 14px; }
+.quote legend { color: var(--text); }
+body .merci { background: rgba(34, 197, 94, 0.12); border: 0; }
+body .social-card:hover, body .social-card:focus-visible { background: var(--card-2); border: 0; }
+
+/* ─── 13. Petits éléments ─── */
+.pill { border-radius: 10px; background: var(--card-2); border: 0; font-size: 0.8125rem; color: var(--text); }
+.pill .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: none; animation: none; }
+.bars i { background: var(--text); }
+.prose { max-width: 72ch; }
+.prose h2 { font-size: 1.25rem; margin-top: 1.8em; }
+.prose p, .prose li { color: var(--soft); }
+.article__corps p, .article__corps li { color: var(--soft); }
+.fb__tab { border: 0; background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.fb__tab svg { color: var(--text); }
+.fb__panel { border: 0; background: var(--card); }
+.fb__kinds button { border: 0; background: var(--card-2); }
+.fb__kinds button[aria-pressed="true"] { background: rgba(217, 70, 239, 0.14); color: var(--magenta); }
+.phone { box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8); background: var(--relief); }
+.phones { min-height: 440px; }
+.laptop__screen { box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.9); }
+
+/* ─── 14. Pied de page ─── */
+.footer { border: 0; background: var(--bg-2); padding: 48px 0 24px; margin-top: 0; font-size: 0.9375rem; }
+.footer__grid { gap: 28px; }
+.footer h4 { margin-bottom: 12px; letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-small); font-weight: 600; color: var(--text); }
+.footer ul { gap: 8px; }
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--text); }
+.footer__bottom { margin-top: 32px; padding-top: 18px; border-color: var(--line); font-size: 0.8125rem; }
+
+/* ─── 15. Apparition : courte, comme dans l'app ─── */
+.reveal { transform: translateY(10px); transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ─── 16. Styles propres à certaines pages, alignés sur le reste ─── */
+/* Billetterie */
+body .ticket { border-radius: 22px; }
+body .ticket__price { font-weight: 700; font-size: clamp(1.9rem, 4.5vw, 2.5rem); }
+body .ticket__rows li { border-color: var(--line); }
+/* Contact : le lien « application » du haut devient un bouton principal comme les autres */
+body .page-hero a.pill { background: var(--magenta) !important; color: var(--bg) !important; box-shadow: none !important; border-radius: 12px; font-weight: 600 !important; font-size: 0.9375rem !important; }
+body .page-hero a.pill .dot { display: none; }
+body .socials__group { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
+body .socials__group span { color: var(--muted); }
+body .contact-list { border-color: var(--line); }
+body .contact-card__title { font-size: 1.05rem; }
+body #contact-form .field label { color: var(--text); font-size: var(--fs-small); }
+/* Événements */
+body .bb-when, body .bb-full { border-left-color: var(--relief); }
+body .bb-when strong { font-family: var(--display); font-size: 1.05rem; font-weight: 600; }
+body .bb-full strong { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; }
+body #bb-du-rap .lead { font-size: var(--fs-lead); }
+body .passes h2 { text-transform: none; font-size: var(--fs-h2); }
+body .passes__name { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 500; }
+body .passes__list li { border-color: var(--line); }
+
+/* ─── 17. En-tête des pages : un bandeau à part, teinté aux couleurs de la marque ───
+   Une lueur magenta → rouge très douce (le dégradé signature de l'app) derrière le titre,
+   un filet en dégradé en bas pour le détacher de la suite, le titre reste blanc. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 140% at 0% 0%, rgba(217, 70, 239, 0.20), transparent 65%),
+    radial-gradient(45% 120% at 100% 0%, rgba(239, 68, 68, 0.12), transparent 65%),
+    var(--bg);
+  padding: 136px 0 48px;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(217, 70, 239, 0.7), rgba(239, 68, 68, 0.45) 45%, transparent 85%);
+}
+.page-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); margin-bottom: 14px; }
+.page-hero .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: #e2d4ec; max-width: 58ch; }
+.page-hero + .section { padding-top: clamp(40px, 5vw, 64px); }
+
+/* 18. Bascule après-soirée : un bloc masqué le reste, quel que soit son display */
+[data-jusqua][hidden], [data-des][hidden] { display: none !important; }
+.apres-note { margin: 0 0 24px; padding-left: 16px; border-left: 3px solid var(--magenta); color: var(--soft); max-width: 520px; }
+.apres-note strong { display: block; color: var(--text); margin-bottom: 4px; }

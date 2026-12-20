@@ -14,6 +14,13 @@ const api = (path, init = {}) =>
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, ...init.headers },
   });
 
+// Bascule « après-soirée » : à partir de la date donnée, [data-jusqua] disparaît et [data-des] apparaît.
+// Les blocs [data-des] portent l'attribut hidden dans la page. Aperçu avant l'heure : ajouter ?apres à l'adresse.
+const apercuApres = new URLSearchParams(location.search).has("apres");
+const estPasse = (iso) => apercuApres || Date.now() >= Date.parse(iso);
+document.querySelectorAll("[data-jusqua]").forEach((el) => { if (estPasse(el.dataset.jusqua)) el.hidden = true; });
+document.querySelectorAll("[data-des]").forEach((el) => { if (estPasse(el.dataset.des)) el.hidden = false; });
+
 // En-tête : fond au scroll + menu mobile
 const header = document.querySelector(".header");
 const burger = document.querySelector(".burger");
